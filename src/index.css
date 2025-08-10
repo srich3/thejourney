@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply text-black bg-orange-100;
+  }
+
+  /* Smooth scroll behavior */
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Milestone block styles - angled like utility knife cuts */
+  .milestone-block {
+    @apply w-6 h-6 bg-gray-400 transition-all duration-300 cursor-pointer;
+    clip-path: polygon(0 0, 100% 0, 85% 100%, 0 100%);
+    transform: translateX(-50%);
+  }
+
+  .milestone-block.completed {
+    @apply bg-green-600;
+  }
+
+  .milestone-block.active {
+    @apply bg-orange-600 scale-125;
+  }
+
+  /* Hover effects for milestone blocks */
+  .milestone-block:hover {
+    transform: translateX(-50%) scale(1.1);
+  }
+
+  /* Active milestone highlighting */
+  .section-card.active {
+    @apply ring-2 ring-orange-300;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
